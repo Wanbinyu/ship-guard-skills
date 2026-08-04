@@ -1,0 +1,7 @@
+{
+  "name": "ship-guard-skills",
+  "version": "0.1.0",
+  "description": "Delivery guards after AI coding: secrets, ship-check, flake triage, repro, flags, env drift.",
+  "author": { "name": "Wanbinyu" },
+  "license": "MIT"
+}

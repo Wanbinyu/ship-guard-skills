@@ -1,0 +1,6 @@
+{
+  "name": "ship-guard-skills",
+  "owner": { "name": "Wanbinyu" },
+  "metadata": { "version": "0.1.0" },
+  "plugins": [{ "name": "ship-guard-skills", "source": "./", "version": "0.1.0" }]
+}
