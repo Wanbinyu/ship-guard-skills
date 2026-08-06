@@ -7,8 +7,6 @@
   Practical guards between AI output and production.
 </p>
 
-Local: `G:\skill\ship-guard-skills`
-
 **Not** multi-model request routing (archived; crowded space).  
 This pack is the **delivery safety net**.
 
@@ -17,7 +15,8 @@ This pack is the **delivery safety net**.
 ## Start here (60s)
 
 ```powershell
-cd G:\skill\ship-guard-skills
+git clone https://github.com/Wanbinyu/ship-guard-skills.git
+cd ship-guard-skills
 .\scripts\install.ps1 -Claude
 ```
 
@@ -71,4 +70,4 @@ Also scan for secrets before I paste more logs into chat.
 
 ## License
 
-MIT · local-first for now.
+MIT. This repository is the canonical source for the 9 skills listed above.
