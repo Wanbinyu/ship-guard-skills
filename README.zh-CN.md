@@ -21,6 +21,10 @@ cd G:\skill\ship-guard-skills
 .\scripts\install.ps1 -Claude
 ```
 
+默认安装只更新本包已有文件，不会删除目标目录中的其他文件。只有显式使用
+`-Clean` 才会在复制前清理每个已有的本包 skill 目录。使用 `-Project` 可安装到当前项目的
+`.claude/skills`、`.agents/skills` 和 `.cursor/skills`。
+
 ```text
 对当前未提交改动跑 agent-diff-ship-check。
 我还要贴日志进 AI，先用 secret-redact-before-ai 扫一遍。
@@ -54,3 +58,10 @@ cd G:\skill\ship-guard-skills
 ## 许可证
 
 MIT · 当前本地优先。
+
+## 本地校验
+
+```powershell
+python scripts/validate_skills.py
+python scripts/smoke_install.py
+```

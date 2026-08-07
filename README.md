@@ -20,6 +20,11 @@ cd ship-guard-skills
 .\scripts\install.ps1 -Claude
 ```
 
+The default install updates this package's files without deleting unrelated files. Use
+`-Clean` only when you explicitly want to remove each existing package skill directory
+before copying. Use `-Project` to install into the current project's `.claude/skills`,
+`.agents/skills`, and `.cursor/skills` directories.
+
 Restart Claude, try:
 
 ```text
@@ -71,3 +76,10 @@ Also scan for secrets before I paste more logs into chat.
 ## License
 
 MIT. This repository is the canonical source for the 9 skills listed above.
+
+## Validate locally
+
+```powershell
+python scripts/validate_skills.py
+python scripts/smoke_install.py
+```

@@ -1,0 +1,42 @@
+name: validate-ship-guard
+
+on:
+  push:
+    paths:
+      - "skills/**"
+      - "scripts/**"
+      - ".claude-plugin/**"
+      - "README*.md"
+      - ".github/workflows/validate.yml"
+  pull_request:
+    paths:
+      - "skills/**"
+      - "scripts/**"
+      - ".claude-plugin/**"
+      - "README*.md"
+      - ".github/workflows/validate.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate skill and plugin metadata
+        run: python scripts/validate_skills.py
+      - name: Run installer smoke test
+        run: python scripts/smoke_install.py
+      - name: Check Bash installer syntax
+        if: runner.os == 'Linux'
+        run: bash -n scripts/install.sh
